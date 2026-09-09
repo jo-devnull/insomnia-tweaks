@@ -1,9 +1,8 @@
 package com.github.dylanxyz.insomnia.compat;
 
- import dev.corgitaco.enhancedcelestials.EnhancedCelestials;
- import dev.corgitaco.enhancedcelestials.api.EnhancedCelestialsRegistry;
- import dev.corgitaco.enhancedcelestials.api.lunarevent.LunarEvent;
- import dev.corgitaco.enhancedcelestials.lunarevent.EnhancedCelestialsLunarForecastWorldData;
+import dev.corgitaco.enhancedcelestials2core.EnhancedCelestials;
+import dev.corgitaco.enhancedcelestials2core.api.EnhancedCelestialsRegistry;
+import dev.corgitaco.enhancedcelestials2core.api.lunarevent.LunarEvent;
 import mcjty.incontrol.tools.typed.Key;
 import mcjty.incontrol.tools.typed.Type;
 import net.minecraft.core.Holder;
@@ -29,15 +28,15 @@ public class InControl
             return "default";
         }
 
-        Optional<EnhancedCelestialsLunarForecastWorldData> query =
+        final var query =
             EnhancedCelestials.lunarForecastWorldData(world);
 
         if (query.isEmpty()) {
             return "default";
         }
 
-        EnhancedCelestialsLunarForecastWorldData data = query.get();
-        Holder<LunarEvent> eventHolder = data.getLunarEventForDay(data.getCurrentDay());
+        final var data = query.get();
+        Holder<LunarEvent> eventHolder = data.currentLunarEventHolder();
 
         if (eventHolder.isBound()) {
             ResourceLocation eventKey = world
